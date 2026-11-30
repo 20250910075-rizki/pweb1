@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post-Test Fungsi dan Scope JavaScript</title>
+</head>
+<body>
+  <script>
+    function ujiScope() {
+      if (true) {
+        var varDiDalamBlok = "Saya var (function scope)";
+        let letDiDalamBlok = "Saya let (block scope)";
+        const constDiDalamBlok = "Saya const (block scope)";
+      }
+
+      console.log("Soal 1: var, let, const");
+      console.log(varDiDalamBlok); 
+
+      try {
+        console.log(letDiDalamBlok);
+      } catch (err) {
+        console.log("letDiDalamBlok tidak bisa diakses di luar blok:", err.message);
+      }
+
+      try {
+        console.log(constDiDalamBlok);
+      } catch (err) {
+        console.log("constDiDalamBlok tidak bisa diakses di luar blok:", err.message);
+      }
+    }
+
+    ujiScope();
+
+    function kuadrat(angka) {
+      return angka * angka;
+    }
+
+    console.log("\n Soal 2: Kuadrat angka 7 ");
+    console.log("Hasil kuadrat 7 adalah:", kuadrat(7)); 
+
+   
+    const variabelGlobal = "Saya ada di global scope";
+
+    function cekScopeGlobalLokal() {
+      const variabelLokal = "Saya ada di local scope";
+      console.log("\nSoal 3: Global vs Local Scope ");
+      console.log("Dari dalam fungsi (global):", variabelGlobal);
+      console.log("Dari dalam fungsi (lokal):", variabelLokal);
+    }
+
+    cekScopeGlobalLokal();
+    console.log("Dari luar fungsi (global):", variabelGlobal);
+
+    try {
+      console.log(variabelLokal);
+    } catch (err) {
+      console.log("variabelLokal tidak bisa diakses dari global scope:", err.message);
+    }
+  </script>
+</body>
+</html>
